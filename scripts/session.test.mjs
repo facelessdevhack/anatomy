@@ -55,9 +55,11 @@ test("a repeated figure prompt measures its latest request", () => {
   assert.equal(result.to, at(100));
   assert.equal(result.tokens, 1500);
   assert.equal(result.minutes, 2);
-  const fallback = fromThisSession({ prompt: "a paraphrased request", env: { CLAUDE_CODE_SESSION_ID: id }, root });
-  assert.equal(fallback.from, at(90));
-  assert.equal(fallback.to, at(100));
+  for (const prompt of ["a paraphrased request", "", "  "]) {
+    const fallback = fromThisSession({ prompt, env: { CLAUDE_CODE_SESSION_ID: id }, root });
+    assert.equal(fallback.from, at(90));
+    assert.equal(fallback.to, at(100));
+  }
 });
 
 test("no session, no numbers", () => {

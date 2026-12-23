@@ -70,7 +70,7 @@ export function measure(files, { prompt = "" } = {}) {
   const figureAsks = asks.filter((entry) => !isPublishRequest(entry));
   const head = squash(prompt).slice(0, 48);
   const start =
-    (head && figureAsks.findLast((entry) => squash(textOf(entry)).includes(head))) ??
+    figureAsks.findLast((entry) => head && squash(textOf(entry)).includes(head)) ??
     figureAsks.findLast((entry) => /\/anatomy\b|\banatomy\b/i.test(textOf(entry))) ??
     mainEntries[0];
   if (!start) return null;
